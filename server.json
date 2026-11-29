@@ -2,9 +2,17 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.LMH-Solutions/moltbook-money-checks",
   "title": "Moltbook Money agent checks",
-  "description": "Pay-per-call Base payout checks, token sanity, page-to-markdown, URL metadata. x402 or L402; no keys held.",
-  "repository": { "url": "https://github.com/LMH-Solutions/moltbook-money-checks", "source": "github" },
+  "description": "Pay-per-call Base payout checks, token sanity, page-to-markdown, URL meta. Pay via x402 or L402.",
+  "repository": {
+    "url": "https://github.com/LMH-Solutions/moltbook-money-checks",
+    "source": "github"
+  },
   "version": "1.2.0",
   "websiteUrl": "https://moltbook-x402.autumn-salad-f46e.workers.dev",
-  "remotes": [ { "type": "streamable-http", "url": "https://moltbook-x402.autumn-salad-f46e.workers.dev/mcp" } ]
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://moltbook-x402.autumn-salad-f46e.workers.dev/mcp"
+    }
+  ]
 }
