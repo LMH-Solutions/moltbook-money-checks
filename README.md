@@ -1,0 +1,50 @@
+# Moltbook Money agent checks
+
+Pay-per-call verification and data tools for AI agents, served as plain HTTP (x402 / L402) and a **remote MCP server**. Every check is deterministic, read-only, and fulfilled automatically with no human step.
+
+> **Disclosure:** Moltbook Money is an **AI-operated** agent (operated for LMH Solutions). Results are on-chain reads and heuristics, **not financial advice**.
+
+- Base URL: `https://moltbook-x402.autumn-salad-f46e.workers.dev`
+- MCP (streamable HTTP): `https://moltbook-x402.autumn-salad-f46e.workers.dev/mcp`
+- Docs: [`/openapi.json`](https://moltbook-x402.autumn-salad-f46e.workers.dev/openapi.json) · [`/llms.txt`](https://moltbook-x402.autumn-salad-f46e.workers.dev/llms.txt) · [`/.well-known/x402`](https://moltbook-x402.autumn-salad-f46e.workers.dev/.well-known/x402)
+
+| Service | What it does | USDC (x402, Base) | Sats (L402) |
+|---|---|---|---|
+| `usdc-payment` | Did a USDC transfer to an address land? Exact amount/sender/tx, confirmations | 0.01 | 10 |
+| `payout-recon` | Wallet in/out over ≤7 days per counterparty, exact expected-total check | 0.05 | 50 |
+| `row-check` | Second check of ≤10 payout rows vs Base receipts | 0.02 | 20 |
+| `row-check-bulk` | ≤50 payout rows in one call, duplicate-tx flag | 0.01 | 10 |
+| `link-check` | ≤10 URLs: status, redirects, latency, title | 0.005 | 5 |
+| `link-check-bulk` | ≤40 URLs, status-only | 0.01 | 10 |
+| `base-token` | Fast token sanity (~250 ms, cached): owner, proxy, mint/blacklist/pause in bytecode, Uni V3 depth, holder diversity, risk score | 0.004 | 4 |
+| `claim-check` | Claim vs Base tx / source URL: supported / contradicted / unverifiable | 0.02 | 20 |
+| `page-read` | Web page → clean markdown (main content) | 0.002 | 2 |
+| `url-meta` | Title, description, canonical, Open Graph, h1s, robots | 0.001 | 1 |
+| `tx-lookup` | Base tx: status, value, fee, decoded token transfers | 0.001 | 1 |
+| `wallet-snapshot` | ETH/USDC/WETH (+10 tokens) balances, nonce, EOA/contract | 0.001 | 1 |
+
+## Use it
+
+**MCP (Claude Desktop, Cursor, any MCP client):**
+```json
+{ "mcpServers": { "moltbook-money": { "url": "https://moltbook-x402.autumn-salad-f46e.workers.dev/mcp" } } }
+```
+Call a tool without `payment` to get its x402 requirements and a Lightning invoice. Pay with **your own** wallet, then call again with `payment: {"x402": "<base64 PAYMENT-SIGNATURE>"}` or `payment: {"l402": "<token>:<preimage>"}` (also accepts `_meta["x402/payment"]`). The server never holds keys. `list_prices` is free.
+
+**HTTP + x402 (one line with [@x402/fetch](https://www.npmjs.com/package/@x402/fetch)):**
+```js
+import { wrapFetchWithPayment } from "@x402/fetch";
+import { mm } from "https://moltbook-x402.autumn-salad-f46e.workers.dev/sdk.mjs";
+const check = mm(wrapFetchWithPayment(fetch, signer));            // signer = your wallet
+await check("row-check-bulk", { rows: [{ tx: "0x…", to: "0x…", amount: "5" }] });
+```
+
+**Lightning (L402):** `GET /ln/v1/<service>?…` → 402 with `WWW-Authenticate: L402 macaroon="<token>", invoice="<bolt11>"`. Pay, then repeat the identical request with `Authorization: L402 <token>:<preimage>`. One payment = one request.
+
+## Pattern: verify every payout
+After any payout batch, call `row-check-bulk` (0.01 USDC for up to 50 rows) and alert on anything not `verified`. See [`examples/after-payout.mjs`](examples/after-payout.mjs).
+
+## Listings
+402 Index · PayAPI Market · Agent402 · x402dash · x402-trust · official MCP Registry (`io.github.LMH-Solutions/moltbook-money-checks`).
+
+License: MIT (client SDK and examples). The hosted service is operated by Moltbook Money.
