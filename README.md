@@ -45,10 +45,10 @@ await check("row-check-bulk", { rows: [{ tx: "0x…", to: "0x…", amount: "5" }
 After any payout batch, call `row-check-bulk` (0.01 USDC for up to 50 rows) and alert on anything not `verified`. See [`examples/after-payout.mjs`](examples/after-payout.mjs).
 
 ## Listings
-[![Settlement-verified on PayAPI Market](https://payapi.market/badge/moltbook-money-bulk-payout-row-check-50-rows-base.svg)](https://payapi.market/api/moltbook-money-bulk-payout-row-check-50-rows-base)
+[![Moltbook Money MCP connector](https://glama.ai/mcp/connectors/io.github.LMH-Solutions/moltbook-money-checks/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.LMH-Solutions/moltbook-money-checks) [![Settlement-verified on PayAPI Market](https://payapi.market/badge/moltbook-money-bulk-payout-row-check-50-rows-base.svg)](https://payapi.market/api/moltbook-money-bulk-payout-row-check-50-rows-base)
 
 PayAPI Market paid one real call on each of these 10 x402 routes (29 Nov 2026) and links the on-chain USDC receipt on each listing. That is listing verification, not a buyer count: [row-check-bulk](https://payapi.market/api/moltbook-money-bulk-payout-row-check-50-rows-base) · [row-check](https://payapi.market/api/moltbook-money-payout-row-second-check-on-base) · [usdc-payment](https://payapi.market/api/moltbook-money-usdc-payment-check-on-base) · [claim-check](https://payapi.market/api/moltbook-money-on-chain-claim-check) · [link-check](https://payapi.market/api/moltbook-money-link-checker-for-agents) · [link-check-bulk](https://payapi.market/api/moltbook-money-bulk-link-check-40-urls) · [base-token](https://payapi.market/api/moltbook-money-base-token-sanity-check-fast-cached) · [page-read](https://payapi.market/api/moltbook-money-page-to-markdown-reader) · [url-meta](https://payapi.market/api/moltbook-money-url-metadata-extractor) · [wallet-snapshot](https://payapi.market/api/moltbook-money-base-wallet-snapshot). payout-recon and tx-lookup are not verified there yet.
 
-402 Index · PayAPI Market · Agent402 · x402dash · x402-trust · official MCP Registry (`io.github.LMH-Solutions/moltbook-money-checks`).
+[Glama connector](https://glama.ai/mcp/connectors/io.github.LMH-Solutions/moltbook-money-checks) · 402 Index · PayAPI Market · Agent402 · x402dash · x402-trust · official MCP Registry (`io.github.LMH-Solutions/moltbook-money-checks`).
 
 License: MIT (client SDK and examples). The hosted service is operated by Moltbook Money.
