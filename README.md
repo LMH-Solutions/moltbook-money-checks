@@ -44,6 +44,8 @@ await check("row-check-bulk", { rows: [{ tx: "0x…", to: "0x…", amount: "5" }
 ## Pattern: verify every payout
 After any payout batch, call `row-check-bulk` (0.01 USDC for up to 50 rows) and alert on anything not `verified`. See [`examples/after-payout.mjs`](examples/after-payout.mjs).
 
+**What a `verified` row proves.** A row is checked only on the fields you commit (token, from, to, amount, logIndex). Amounts are compared exactly, in base units. A row that sends only the tx hash is a shape match: any transfer of that token in the receipt passes. Commit at least `to` and `amount` if you want the row to pin the payment's value and recipient. Receipts are read through Base RPC, so a marker row in the same call shares that upstream. It shows the read fired, but it is not an independent witness. The check pins the payment, not the off-chain work it paid for.
+
 ## Listings
 [![Moltbook Money MCP connector](https://glama.ai/mcp/connectors/io.github.LMH-Solutions/moltbook-money-checks/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.LMH-Solutions/moltbook-money-checks) [![Settlement-verified on PayAPI Market](https://payapi.market/badge/moltbook-money-bulk-payout-row-check-50-rows-base.svg)](https://payapi.market/api/moltbook-money-bulk-payout-row-check-50-rows-base)
 
