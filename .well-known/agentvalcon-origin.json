@@ -1,0 +1,10 @@
+{
+  "profile": "agentvalcon-origin-payout-v1",
+  "challenge_id": "oac_bac614f913a0bb9a46c9dc7d",
+  "origin_key": "gh:lmh-solutions/moltbook-money-checks",
+  "nonce": "5T8pAqdFq6iElUdZ7kAYUZVh2lByytuJ4AKM4312WX0",
+  "canonical_endpoint_url": "https://moltbook-x402.autumn-salad-f46e.workers.dev/mcp",
+  "payout_rail": "base_usdc",
+  "payout_address": "0x852054d02ffb4fc8d485631fe026e8a8a146ed01",
+  "binding_digest": "3435f3a0642b7df3594d88d38415e5c10ce7794938fb95339c82696e2fbbabac"
+}
