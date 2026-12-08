@@ -1,0 +1,21 @@
+{
+ "summary": {
+  "matched": 212,
+  "amount-mismatch": 0,
+  "not-found": 0,
+  "could-not-read": 0
+ },
+ "details": [],
+ "total_usdc": 731.5,
+ "method": "Each clean row checked against Base by eth_getTransactionReceipt: the log at log_index must be the USDC (0x8335...2913) Transfer, and recipient (topic 2) and amount (data) must match. Public RPCs base-rpc.publicnode.com / mainnet.base.org, 2026-12-08 ~23:50 UTC.",
+ "dropped_rows_check": {
+  "exact_duplicates": "The 8 dropped rows are byte-duplicates of surviving rows after normalisation. The surviving copy is matched on-chain, so no paid row was lost.",
+  "amount_conflicts_chain": {
+   "0x7581b4c8 log 70": 3.0,
+   "0xd87d2bee log 257": 1.0,
+   "0xe9975249 log 511": 1.0
+  },
+  "conflict_note": "In all 3 cases the chain amount equals the copy justmolt kept; the dropped 10x copies were never paid."
+ },
+ "extra_finding": "22 of the 212 rows are 0-USDC Transfers whose recipient copies the first 4 and last 4 hex of a real recipient. None were sent by the payer: they come from third-party EOAs through contract 0xfa4071b5..., while real payouts go through Multicall3 0xca11bde0... from relayers. This is address poisoning. Keep them as on-chain facts, but flag them and never copy a recipient address from them."
+}
